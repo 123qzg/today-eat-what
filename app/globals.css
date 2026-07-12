@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --background: #2b1710;
+  --foreground: #fff8ec;
+}
+
+@theme {
+  --color-cream: #2b1710;
+  --color-cream-deep: #5f392b;
+  --color-card: #704534;
+  --color-ink: #fff8ec;
+  --color-ink-soft: #ffe0bd;
+  --color-ink-faint: #e5bd94;
+  --color-brand: #c87350;
+  --color-brand-soft: #df9872;
+  --color-tan: #bd896b;
+  --color-tan-soft: #714531;
+  --color-gold: #ffc277;
+  --color-gold-soft: #9a5d41;
+  --color-sage: #cdf0eb;
+  --color-sage-soft: #466462;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+  --font-cn: var(--font-cn);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(135deg, rgba(23, 12, 8, 0.2), rgba(23, 12, 8, 0.06)),
+    url("/glass-background.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), var(--font-cn), "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  background: rgba(36, 20, 15, 0.28);
+  border-color: rgba(255, 240, 218, 0.26);
+  color: var(--foreground);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-ink-faint);
+}
+
+option {
+  background: #2c1a14;
+  color: var(--foreground);
+}
+
+::selection {
+  background: rgba(232, 173, 115, 0.45);
+  color: var(--foreground);
+}
+
+.layer-card {
+  background:
+    linear-gradient(135deg, rgba(255, 234, 213, 0.28), rgba(122, 65, 43, 0.42)),
+    rgba(93, 49, 34, 0.38);
+  border-color: rgba(255, 241, 220, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 247, 232, 0.32),
+    0 18px 46px rgba(20, 8, 5, 0.2);
+  backdrop-filter: blur(26px) saturate(126%);
+  -webkit-backdrop-filter: blur(26px) saturate(126%);
+}
+
+.glass-subtle {
+  background: rgba(255, 239, 218, 0.17);
+  border-color: rgba(255, 241, 220, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 232, 0.22);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+}
+
+.glass-chip {
+  background: rgba(89, 45, 30, 0.34);
+  border-color: rgba(255, 241, 220, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 232, 0.2);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(135deg, rgba(255, 227, 195, 0.24), rgba(91, 45, 30, 0.18)),
+    radial-gradient(circle at 84% 15%, rgba(255, 185, 108, 0.34), transparent 28rem);
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+}
