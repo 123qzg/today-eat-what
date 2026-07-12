@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 今天吃什么
 
-## Getting Started
+一个帮你解决“今天吃什么”的家庭饮食小助手。
 
-First, run the development server:
+它把家里的食材、今天想吃的口味和用餐人数放在一起，帮你更快决定这一餐做什么；也可以顺手记录外卖、外食和自己做过的菜。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 它能帮你做什么？
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **管理家中食材**：记下冰箱、调料、干货里有什么，避免买重或放到忘记。
+- **生成一餐建议**：按口味、人数、菜品数量和现有食材，生成一份适合今天的菜单与做法。
+- **记录饮食**：记录外卖、外食或自制菜，方便回看自己常吃什么。
+- **整理常做菜**：自制菜会自动进入“菜谱库”，可以标记为常做。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 使用教程
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. 先记下家里的食材（可选，但推荐）
 
-## Learn More
+1. 打开底部的 **我的**。
+2. 点击 **新增食材**。
+3. 填写食材名称、分类和大致数量，例如“鸡蛋 / 生鲜 / 6 个”。
+4. 家里食材有变化时，可以随时编辑或删除。
 
-To learn more about Next.js, take a look at the following resources:
+不想先录入食材也没关系，后面生成菜单时可以选择不使用库存。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. 生成今天的菜单
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. 在首页点击 **开始点餐**。
+2. 依次选择今天的口味方向，例如清淡、解馋或营养搭配。
+3. 选择是否优先使用家里的食材。
+4. 填写用餐人数和想做几道菜。
+5. 点击 **生成菜谱**。
 
-## Deploy on Vercel
+生成结果会给出菜名、所需食材、做法步骤和预计时间。做完后，可以勾选实际做了的菜并加入饮食记录。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. 记录外卖、外食或自制菜
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. 在首页点击 **饮食记录**。
+2. 选择 **记录外卖/外食** 或 **记录自制菜**。
+3. 填写菜名、口味、荤素比例和备注。
+
+记录自制菜时，它还会自动保存到 **菜谱库**。如果是你经常做的一道菜，可以把它标记为“常做”。
+
+### 4. 核对库存
+
+在 **我的** 页面点击 **重新核对库存**，根据实际剩余情况更新食材数量。这样下次生成菜单会更贴近家里的真实情况。
+
+## 数据与隐私
+
+- 食材、饮食记录和菜谱库默认保存在你当前浏览器中，不会自动同步到其他设备。
+- 如果清除了浏览器数据，这些本地记录也会被清除。
+- 只有在生成菜单时，应用才会把你选择的用餐条件和食材信息发送给已配置的 AI 服务，用于生成建议。
+- 项目不会公开 API key；请不要把自己的 API key 发到 GitHub、聊天记录或截图中。
+
+## 给想在自己电脑运行的人
+
+这一部分可以交给懂电脑的朋友处理。
+
+1. 安装 [Node.js](https://nodejs.org/)。
+2. 下载本项目后，在项目文件夹中运行：
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+3. 在浏览器打开 [http://localhost:3000](http://localhost:3000)。
+4. 如需使用“生成菜谱”，在项目根目录新建一个名为 `.env` 的文件，并填入自己的 DeepSeek API key：
+
+   ```text
+   DEEPSEEK_API_KEY=你的_API_key
+   ```
+
+`.env` 只应保存在自己的电脑中，不能上传到 GitHub。
+
+## 说明
+
+本应用提供的是日常饮食规划参考，不替代医生、营养师或其他专业人士的建议。对过敏、慢性病、孕期或其他特殊饮食需求，请优先遵循专业建议。
